@@ -227,7 +227,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
     <p class="hp"><label>No llene este campo <input name="sitio" tabindex="-1" autocomplete="off"></label></p>
     <label for="nombre"><span data-en="Your name">Su nombre</span><input id="nombre" name="nombre" required autocomplete="name"></label>
     <label for="tel"><span data-en="Your phone">Su teléfono</span><input id="tel" name="telefono" type="tel" required autocomplete="tel"></label>
-    <label for="correo"><span data-en="Your email (optional)">Su correo (opcional)</span><input id="correo" name="correo" type="email" autocomplete="email"></label>
+    <label for="correo"><span data-en="Your email">Su correo electrónico</span><input id="correo" name="correo" type="email" required autocomplete="email"></label>
     <label for="pueblo"><span data-en="Town (optional)">Pueblo (opcional)</span><input id="pueblo" name="pueblo" autocomplete="address-level2"></label>
     <label for="serv"><span data-en="Service">Servicio</span><select id="serv" name="servicio">
      <option value="construccion" data-en="Pool construction">Construcción de piscina</option>
@@ -240,7 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
     </select></label>
     <label for="msg"><span data-en="Tell us about your project">Cuéntenos sobre su proyecto</span><textarea id="msg" name="mensaje" rows="4"></textarea></label>
     <button class="btn" type="submit" id="send" data-en="Send request">Enviar solicitud</button>
-    <p class="note" data-en="We will contact you by phone to talk about your project.">Le llamaremos para conversar sobre su proyecto.</p>
+    <p class="note" data-en="We will reply by email or phone to talk about your project.">Le responderemos por correo o por teléfono para conversar sobre su proyecto.</p>
    </form>
    <div id="sent" role="status" tabindex="-1">
     <h3 data-en="Thank you, we received your request">Gracias, recibimos su solicitud</h3>
@@ -314,13 +314,13 @@ function details(){
   const o=$('serv').selectedOptions[0];
   return {nombre:$('nombre').value,telefono:$('tel').value,correo:$('correo').value,pueblo:$('pueblo').value,
     servicio:o.dataset.es||o.textContent,mensaje:$('msg').value,idioma:lang==='es'?'Español':'English',
-    reply_to:$('correo').value||'randyspoolservices@gmail.com'};
+    from_name:$('nombre').value,reply_to:$('correo').value};
 }
 function mailFallback(){
   const es=lang==='es', sv=$('serv').selectedOptions[0].textContent;
   const subject=(es?'Cotización: ':'Quote request: ')+sv;
   const body=(es?'Nombre: ':'Name: ')+$('nombre').value+'\n'+(es?'Teléfono: ':'Phone: ')+$('tel').value+'\n'
-    +($('correo').value?(es?'Correo: ':'Email: ')+$('correo').value+'\n':'')
+    +(es?'Correo: ':'Email: ')+$('correo').value+'\n'
     +($('pueblo').value?(es?'Pueblo: ':'Town: ')+$('pueblo').value+'\n':'')
     +(es?'Servicio: ':'Service: ')+sv+'\n\n'+$('msg').value;
   $('out').textContent=body;$('after').style.display='block';

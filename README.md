@@ -11,10 +11,11 @@ The whole website is one file: `index.html`. Its styling is in the `<style>` tag
 Double-click `index.html`.
 
 ## Set up the quote emails (EmailJS)
-1. At emailjs.com, in **Email Services**, add a service (for example Gmail) and copy its **Service ID**.
+1. At emailjs.com, in **Email Services**, add a service (for example Gmail) and copy its **Service ID**. This can be your own Gmail; you don't need Randy's account.
 2. In **Email Templates**, create a template:
    - **To Email:** `randyspoolservices@gmail.com`
-   - **Reply To:** `{{reply_to}}` (so Randy can answer the customer directly when they leave an email)
+   - **From Name:** `{{from_name}}` (Randy's inbox shows the customer's name as the sender)
+   - **Reply To:** `{{reply_to}}` (when Randy hits Reply, it goes straight to the customer)
    - **Subject:** `Cotización: {{servicio}} - {{nombre}}`
    - **Content:**
      ```
