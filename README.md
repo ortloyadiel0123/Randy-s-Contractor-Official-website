@@ -32,13 +32,7 @@ The form on `/contacto/` uses Netlify Forms (free up to 100 submissions a month)
 Every request also stays listed under **Forms** in Netlify. Spam is filtered by Netlify and by a hidden honeypot field. The form only works on Netlify, not when opening the files on your computer.
 
 ## Preview on your computer
-The pages use addresses that start with `/`, so open them through a small local server instead of double-clicking:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit http://localhost:8000.
+Double-click `index.html` (keep the folders next to it). All links and styles use relative paths, so the site also works from a subfolder such as GitHub Pages. Only the quote form needs Netlify to send.
 
 ## Custom web address (later)
 Buy a domain (for example from Namecheap, Cloudflare or Netlify itself), then in Netlify go to **Domain management → Add a domain**. Once it's set, add a `sitemap.xml` with the full addresses and submit it in Google Search Console.
