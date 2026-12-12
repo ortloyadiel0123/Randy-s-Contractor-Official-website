@@ -5,17 +5,37 @@ The whole website is one file: `index.html`. Its styling is in the `<style>` tag
 ## What is here
 - Six sections in one page: Inicio, Servicios, Proyectos, Equipo, Nosotros, Contacto. The menu switches between them.
 - Spanish first, with an English button. Spanish is the text in the page; English is in each `data-en` attribute.
-- A quote form that sends through Netlify Forms. If the page is opened anywhere else (for example by double-clicking it on a computer), the form opens the visitor's email app instead.
+- A quote form that emails each request through EmailJS. Until EmailJS is set up, or if a send fails, the form opens the visitor's email app instead, so no request is lost.
 
 ## See it on your computer
 Double-click `index.html`.
 
-## Publish on Netlify
-1. Create a free account at netlify.com.
-2. **Add new site → Import an existing project → GitHub**, and pick this repository. Leave every setting as it is and deploy.
-3. To get each quote request by email: **Site configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**, choose the form `cotizacion` and enter `randyspoolservices@gmail.com`. Requests also stay listed under **Forms** in Netlify.
+## Set up the quote emails (EmailJS)
+1. At emailjs.com, in **Email Services**, add a service (for example Gmail) and copy its **Service ID**.
+2. In **Email Templates**, create a template:
+   - **To Email:** `randyspoolservices@gmail.com`
+   - **Reply To:** `{{reply_to}}` (so Randy can answer the customer directly when they leave an email)
+   - **Subject:** `Cotización: {{servicio}} - {{nombre}}`
+   - **Content:**
+     ```
+     Nombre: {{nombre}}
+     Teléfono: {{telefono}}
+     Correo: {{correo}}
+     Pueblo: {{pueblo}}
+     Servicio: {{servicio}}
+     Idioma del cliente: {{idioma}}
 
-Every change pushed to this repository goes live automatically.
+     {{mensaje}}
+     ```
+   Copy the template's **Template ID**.
+3. In **Account → General**, copy the **Public Key**.
+4. In `index.html`, find `EMAILJS` near the top of the `<script>` tag and replace `YOUR_PUBLIC_KEY`, `YOUR_SERVICE_ID` and `YOUR_TEMPLATE_ID` with the three values.
+5. In **Account → Security**, it's worth adding the site's web address to the allowed domains once it's live, so nobody else can use the key.
+
+The public key is meant to be in the page; it is not a password.
+
+## Publish
+Any static host works (Netlify, GitHub Pages, Vercel). On Netlify: **Add new site → Import an existing project → GitHub**, pick this repository and deploy with the default settings. Every change pushed to this repository goes live automatically.
 
 ## Still to confirm with the owner
 - The steps under "Cómo trabajamos", the common questions and the service descriptions.

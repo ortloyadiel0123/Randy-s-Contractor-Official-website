@@ -223,9 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
    <p data-en="Serving the whole island of Puerto Rico">Servicio a toda la isla de Puerto Rico</p>
   </div>
   <div>
-   <form id="f" name="cotizacion" method="POST" action="/" data-netlify="true" netlify-honeypot="sitio">
-    <input type="hidden" name="form-name" value="cotizacion">
-    <input type="hidden" name="idioma" id="idioma" value="es">
+   <form id="f">
     <p class="hp"><label>No llene este campo <input name="sitio" tabindex="-1" autocomplete="off"></label></p>
     <label for="nombre"><span data-en="Your name">Su nombre</span><input id="nombre" name="nombre" required autocomplete="name"></label>
     <label for="tel"><span data-en="Your phone">Su teléfono</span><input id="tel" name="telefono" type="tel" required autocomplete="tel"></label>
@@ -268,14 +266,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 
 <dialog id="big"><button type="button" class="btn" data-en="Close">Cerrar</button><img id="bigimg" src="data:," alt=""></dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
+// ===== EmailJS settings: paste the three values from emailjs.com here =====
+const EMAILJS = {
+  publicKey:  'YOUR_PUBLIC_KEY',   // Account → General → Public Key
+  serviceId:  'YOUR_SERVICE_ID',   // Email Services → the service's ID
+  templateId: 'YOUR_TEMPLATE_ID'   // Email Templates → the template's ID
+};
+// ==========================================================================
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
 const els=all('[data-en]'), imgs=all('[data-en-alt]');
 els.forEach(e=>e.dataset.es=e.textContent);imgs.forEach(i=>i.dataset.esAlt=i.alt);
 let lang='es';
 const titles={es:document.title,en:"Randy's Contractor Corp | Pools in Puerto Rico"};
 function setLang(l){
-  lang=l;document.documentElement.lang=l;document.title=titles[l];$('idioma').value=l;
+  lang=l;document.documentElement.lang=l;document.title=titles[l];
   els.forEach(e=>e.textContent=e.dataset[l]);imgs.forEach(i=>i.alt=i.dataset[l+'Alt']);
   $('es').setAttribute('aria-pressed',l==='es');$('en').setAttribute('aria-pressed',l==='en');
   try{localStorage.setItem('lang',l)}catch(e){}
@@ -302,8 +308,14 @@ function copy(text,btn){
 }
 $('copymail').onclick=e=>copy('randyspoolservices@gmail.com',e.target);
 $('copymsg').onclick=e=>copy($('out').textContent,e.target);
-// Quote form: sent through Netlify Forms. If that fails (for example when the file is
-// opened from a computer instead of the live site), fall back to the visitor's email app.
+// Quote form: sent with EmailJS. If EmailJS is not set up or the send fails,
+// fall back to the visitor's email app so the request is never lost.
+function details(){
+  const o=$('serv').selectedOptions[0];
+  return {nombre:$('nombre').value,telefono:$('tel').value,correo:$('correo').value,pueblo:$('pueblo').value,
+    servicio:o.dataset.es||o.textContent,mensaje:$('msg').value,idioma:lang==='es'?'Español':'English',
+    reply_to:$('correo').value||'randyspoolservices@gmail.com'};
+}
 function mailFallback(){
   const es=lang==='es', sv=$('serv').selectedOptions[0].textContent;
   const subject=(es?'Cotización: ':'Quote request: ')+sv;
@@ -316,12 +328,14 @@ function mailFallback(){
 }
 $('f').onsubmit=async ev=>{
   ev.preventDefault();
+  const thanks=()=>{$('f').style.display='none';$('sent').style.display='block';$('sent').focus();};
+  if($('f').elements.sitio.value)return thanks(); // hidden field filled in: a spam bot
   const btn=$('send');btn.disabled=true;
   try{
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('f'))).toString()});
-    if(!r.ok)throw new Error(r.status);
-    $('f').style.display='none';$('sent').style.display='block';$('sent').focus();
-  }catch(e){mailFallback();}
+    if(!window.emailjs||EMAILJS.publicKey.startsWith('YOUR_'))throw new Error('EmailJS not set up');
+    await emailjs.send(EMAILJS.serviceId,EMAILJS.templateId,details(),{publicKey:EMAILJS.publicKey});
+    thanks();
+  }catch(e){console.warn('Quote form:',e);mailFallback();}
   btn.disabled=false;
 };
 </script>
