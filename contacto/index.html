@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto y cotizaciones | Randy's Contractor Corp</title>
+<meta name="description" content="Pida una cotización para su piscina, jacuzzi o alquiler de equipo en Puerto Rico. Llame al (787) 204-0362 o envíe el formulario.">
+<meta property="og:title" content="Contacto y cotizaciones | Randy's Contractor Corp">
+<meta property="og:description" content="Pida una cotización para su piscina, jacuzzi o alquiler de equipo en Puerto Rico. Llame al (787) 204-0362 o envíe el formulario.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body data-title-en="Contact and quotes | Randy's Contractor Corp">
+<a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="33" height="46">Randy's Contractor Corp</a>
+  <nav aria-label="Principal">
+   <a href="/" data-en="Home">Inicio</a>
+   <a href="/servicios/" data-en="Services">Servicios</a>
+   <a href="/proyectos/" data-en="Projects">Proyectos</a>
+   <a href="/equipo/" data-en="Equipment">Equipo</a>
+   <a href="/nosotros/" data-en="About">Nosotros</a>
+   <a href="/contacto/" data-en="Contact" aria-current="page">Contacto</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+   <button type="button" id="es" aria-pressed="true">Español</button>
+   <button type="button" id="en" aria-pressed="false">English</button>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+<section class="blue"><div class="wrap cgrid">
+  <div class="info">
+   <h1 data-en="Request a quote">Pida una cotización</h1>
+   <p class="mail"><a href="tel:+17872040362">(787) 204-0362</a></p>
+   <p class="mail"><a href="mailto:randyspoolservices@gmail.com">randyspoolservices@gmail.com</a></p>
+   <p><button type="button" class="btn line" id="copymail" data-en="Copy email">Copiar correo</button></p>
+   <p><a href="https://www.instagram.com/randyscontractor/" target="_blank" rel="noopener">Instagram: @randyscontractor</a></p>
+   <p data-en="Serving the whole island of Puerto Rico">Servicio a toda la isla de Puerto Rico</p>
+  </div>
+  <div>
+   <form name="cotizacion" method="POST" action="/gracias/" data-netlify="true" netlify-honeypot="sitio">
+    <input type="hidden" name="form-name" value="cotizacion">
+    <input type="hidden" name="idioma" id="idioma" value="es">
+    <p class="hp"><label>No llene este campo <input name="sitio" tabindex="-1" autocomplete="off"></label></p>
+    <label for="nombre"><span data-en="Your name">Su nombre</span><input id="nombre" name="nombre" required autocomplete="name"></label>
+    <label for="tel"><span data-en="Your phone">Su teléfono</span><input id="tel" name="telefono" type="tel" required autocomplete="tel"></label>
+    <label for="correo"><span data-en="Your email (optional)">Su correo (opcional)</span><input id="correo" name="correo" type="email" autocomplete="email"></label>
+    <label for="pueblo"><span data-en="Town (optional)">Pueblo (opcional)</span><input id="pueblo" name="pueblo" autocomplete="address-level2"></label>
+    <label for="serv"><span data-en="Service">Servicio</span><select id="serv" name="servicio">
+     <option value="construccion" data-en="Pool construction">Construcción de piscina</option>
+     <option value="remodelacion" data-en="Remodeling">Remodelación</option>
+     <option value="reparacion" data-en="Repair">Reparación</option>
+     <option value="mantenimiento" data-en="Maintenance">Mantenimiento</option>
+     <option value="jacuzzi">Jacuzzi</option>
+     <option value="terraza" data-en="Terrace, sundeck or fire pit">Terraza, sundeck o fire pit</option>
+     <option value="alquiler" data-en="Equipment rental">Alquiler de equipo</option>
+    </select></label>
+    <label for="msg"><span data-en="Tell us about your project">Cuéntenos sobre su proyecto</span><textarea id="msg" name="mensaje" rows="4"></textarea></label>
+    <button class="btn" type="submit" data-en="Send request">Enviar solicitud</button>
+    <p class="note" data-en="We will contact you by phone to talk about your project.">Le llamaremos para conversar sobre su proyecto.</p>
+   </form>
+  </div>
+ </div></section>
+</main>
+
+<div class="tiles" aria-hidden="true"></div>
+<footer><div class="wrap">
+ <span>Randy's Contractor Corp</span>
+ <a href="tel:+17872040362">(787) 204-0362</a>
+ <a href="https://www.instagram.com/randyscontractor/" target="_blank" rel="noopener">Instagram</a>
+ <span data-en="Puerto Rico, island-wide">Toda la isla de Puerto Rico</span>
+</div></footer>
+<script src="/js/site.js"></script>
+</body>
+</html>
