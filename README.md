@@ -14,8 +14,7 @@ Double-click `index.html`.
 Any static host works (Netlify, GitHub Pages, Vercel). On Netlify: **Add new site → Import an existing project → GitHub**, pick this repository and deploy with the default settings. Every change pushed to this repository goes live automatically.
 
 ## Still to do
-- The rental photos were enlarged 4× with an AI upscaler from 206×206 originals. Replace them and the two `img/obra-*.jpg` photos with full-size originals when available, keeping the same file names.
-- A photo of the truck tumba.
+- All the photos added from Facebook were 206×206 and were enlarged 4× with an AI upscaler (Real-ESRGAN). Replace them with full-size originals when available, keeping the same file names: `img/obra-*.jpg`, `img/bobcat*.jpg`, `img/mini-excavadora*.jpg`, `img/truck-tumba*.jpg`, `img/piscina-*.jpg`, `img/casita-sundeck.jpg`, `img/casa-escalinata.jpg`.
 - The Facebook page link, to add next to Instagram.
 - Confirm the steps under "Cómo trabajamos", the common questions and the service descriptions.
 - Confirm that clients are fine with photos of their property being public.
